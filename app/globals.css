@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* ============================================
+   Design Tokens — Tailwind v4 @theme
+   ============================================ */
+@theme inline {
+  /* Colors */
+  --color-arctic: #F1F6F4;
+  --color-mint: #D9E8E2;
+  --color-expedition: #114C5A;
+  --color-noir: #172B36;
+  --color-forsythia: #FFC801;
+  --color-saffron: #FF9932;
+
+  /* Fonts */
+  --font-heading: 'JetBrains Mono', ui-monospace, monospace;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Custom animations */
+  --animate-fade-in-up: fade-in-up 0.6s ease-out both;
+  --animate-fade-in: fade-in 0.5s ease-out both;
+  --animate-slide-down: slide-down 0.3s ease-out both;
+  --animate-scroll: scroll 30s linear infinite;
+  --animate-pulse-soft: pulse-soft 3s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-blink: blink 1s step-end infinite;
+  --animate-flow-dash-1: flow-dash-1 4s linear infinite;
+  --animate-flow-dash-2: flow-dash-2 5s linear infinite 1s;
+  --animate-flow-dash-3: flow-dash-3 6s linear infinite 2s;
+}
+
+/* ============================================
+   Keyframes
+   ============================================ */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes flow-dash-1 {
+  0% { stroke-dashoffset: 640; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes flow-dash-2 {
+  0% { stroke-dashoffset: 730; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes flow-dash-3 {
+  0% { stroke-dashoffset: 850; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #F1F6F4;
+  color: #114C5A;
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* ============================================
+   Typography
+   ============================================ */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  color: #172B36;
+  line-height: 1.15;
+}
+
+/* ============================================
+   Focus Styles (Accessibility)
+   ============================================ */
+*:focus-visible {
+  outline: 2px solid #FFC801;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ============================================
+   Selection Styles
+   ============================================ */
+::selection {
+  background-color: #FFC801;
+  color: #172B36;
+}
+
+/* ============================================
+   Scrollbar Styles
+   ============================================ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F6F4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D9E8E2;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #114C5A;
+}
+
+/* ============================================
+   Trusted Companies Marquee
+   ============================================ */
+.marquee-track {
+  display: flex;
+  animation: scroll 30s linear infinite;
+  width: max-content;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ============================================
+   Stagger Animations
+   ============================================ */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
